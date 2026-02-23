@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://bimbelabdinegara.com/sitemap.xml
+
+# Disallow admin/private directories
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /cgi-bin/

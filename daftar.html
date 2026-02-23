@@ -1,0 +1,283 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title>Pendaftaran - Bimbel Abdi Negara</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Security Meta Tags -->
+    <meta name="csrf-token" content="">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Load Font Awesome (Icons) -->
+    <link rel="stylesheet" href="assets/css/fontawesome-all.min.css">
+
+    <!-- Load Google Fonts (Inter for clean look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           CLEAN THEME STYLES (NO DARK MODE)
+           ========================================= */
+
+        :root {
+            --primary: #4c5c96;
+            --primary-hover: #3a4a7a;
+            --accent: #e44c65;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --bg-light: #f3f4f6;
+            --white: #ffffff;
+            --border: #d1d5db;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            padding: 20px;
+        }
+
+        /* Card Container */
+        .reg-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: slideUp 0.5s ease-out;
+            position: relative;
+        }
+
+        /* Top Bar Accent */
+        .reg-card::top {
+            content: '';
+            display: block;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 100%;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .reg-header {
+            text-align: center;
+            padding: 40px 30px 20px;
+            background: var(--white);
+        }
+
+        .reg-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .reg-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Form Area */
+        .reg-body {
+            padding: 0 40px 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        /* Inputs - High Contrast */
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            color: #000000;
+            /* Absolute Black Text */
+            background-color: #ffffff;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(76, 92, 150, 0.1);
+        }
+
+        /* Select Input */
+        select.form-control {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.25em;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* Back Link */
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .back-link a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .back-link a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .reg-header {
+                padding: 30px 20px 10px;
+            }
+
+            .reg-body {
+                padding: 0 20px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="reg-card">
+        <div style="height: 6px; background: linear-gradient(90deg, #4c5c96, #e44c65);"></div>
+
+        <header class="reg-header">
+            <h2>Pendaftaran Bimbel</h2>
+            <p>Silakan lengkapi formulir di bawah ini dengan data yang benar.</p>
+        </header>
+
+        <div class="reg-body">
+            <form method="post" action="#" class="cta" aria-label="Formulir Pendaftaran Lengkap">
+
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" name="name" id="name" class="form-control" placeholder="Contoh: Budi Santoso"
+                        aria-required="true" autocomplete="name" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Nomor WhatsApp</label>
+                    <input type="tel" name="phone" id="phone" class="form-control" placeholder="Contoh: 081234567890"
+                        aria-required="true" autocomplete="tel" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Alamat Email</label>
+                    <input type="email" name="email" id="email" class="form-control"
+                        placeholder="Contoh: budi@email.com" aria-required="true" autocomplete="email" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="program">Program Minat</label>
+                    <select name="program" id="program" class="form-control" aria-required="true" required>
+                        <option value="" disabled selected>-- Pilih Program --</option>
+                        <option value="tni">TNI (AKMIL, Bintara)</option>
+                        <option value="polri">POLRI (AKPOL, Bintara)</option>
+                        <option value="kedinasan">Sekolah Kedinasan</option>
+                        <option value="cpns">CPNS & PPPK</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Daftar Sekarang <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                </button>
+
+            </form>
+
+            <div class="back-link">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="assets/js/util.js"></script>
+    <!-- We don't load main.js here to avoid conflicting styles/scripts -->
+    <script src="assets/js/form-handler.js"></script>
+
+</body>
+
+</html>

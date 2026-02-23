@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Form - NO SECURITY</title>
+    <meta charset="utf-8">
+</head>
+
+<body>
+    <h1>Test Form (Bypass All Security)</h1>
+    <p>This form bypasses ALL security checks to test database directly.</p>
+
+    <form action="test-insert-direct.php" method="POST">
+        <div>
+            <label>Nama:</label><br>
+            <input type="text" name="name" required><br><br>
+        </div>
+
+        <div>
+            <label>Email:</label><br>
+            <input type="email" name="email" required><br><br>
+        </div>
+
+        <div>
+            <label>Phone:</label><br>
+            <input type="tel" name="phone" required><br><br>
+        </div>
+
+        <div>
+            <label>Program:</label><br>
+            <select name="program" required>
+                <option value="">-- Pilih --</option>
+                <option value="tni">TNI</option>
+                <option value="polri">POLRI</option>
+                <option value="kedinasan">Kedinasan</option>
+                <option value="cpns">CPNS</option>
+            </select><br><br>
+        </div>
+
+        <button type="submit">Submit Test</button>
+    </form>
+
+    <hr>
+    <p><a href="admin/">Cek Admin Panel</a></p>
+</body>
+
+</html>
